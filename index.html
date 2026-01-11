@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Neravio — Web Templates</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 18px 60px rgba(0,0,0,.65)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans text-white bg-gradient-to-b from-[#070707] to-[#0d0d0d] overflow-x-hidden">
+
+  <!-- Ambient -->
+  <div class="fixed inset-0 pointer-events-none blur-2xl opacity-80">
+    <span class="absolute -left-36 top-36 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,.22),transparent_60%)]"></span>
+    <span class="absolute -right-40 -top-20 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,.16),transparent_60%)]"></span>
+    <span class="absolute right-[12%] -bottom-56 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,.12),transparent_60%)]"></span>
+  </div>
+
+  <!-- Topbar -->
+  <header class="sticky top-0 z-20 backdrop-blur bg-black/60 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 font-extrabold tracking-widest">
+        <span class="w-9 h-9 grid place-items-center rounded-full border border-white/20 bg-white/10">✦</span>
+        <span>NERAVIO</span>
+        <span class="text-xs font-medium border border-white/20 px-3 py-1 rounded-full text-white/60">Templates</span>
+      </a>
+
+      <nav class="hidden md:flex gap-4 text-sm text-white/60">
+        <a href="#templates" class="hover:text-white">Preview</a>
+        <a href="#how" class="hover:text-white">Cara Order</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+      </nav>
+
+      <div class="flex gap-2">
+        <button id="btnTheme" class="w-9 h-9 grid place-items-center rounded-full border border-white/20 bg-white/10">◐</button>
+        <button id="btnCopySite" class="w-9 h-9 grid place-items-center rounded-full border border-white/20 bg-white/10">⎘</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="relative z-10">
+
+    <!-- Hero -->
+    <section class="py-10">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="relative rounded-3xl border border-white/10 bg-white/5 shadow-soft overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-white/5"></div>
+
+          <div class="relative p-8">
+            <div class="flex flex-wrap items-center gap-3 text-sm text-white/60">
+              <span class="px-3 py-1 rounded-full border border-white/20 bg-white/5">Neravio Studio</span>
+              <span>•</span>
+              <span id="todayLabel">—</span>
+            </div>
+
+            <h1 class="mt-4 font-serif text-4xl md:text-6xl leading-tight">
+              Premium Web Templates <span class="text-white">untuk</span> Bisnis & Event
+            </h1>
+
+            <p class="mt-4 max-w-3xl text-white/60 leading-relaxed">
+              Koleksi template siap pakai: undangan, landing page, portofolio, katalog, dan lainnya.
+              Tinggal pilih desain → ganti konten → deploy.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#templates" class="px-5 py-3 rounded-full border border-white/30 bg-white/10 font-bold">Lihat Preview</a>
+              <button id="btnScrollHow" class="px-5 py-3 rounded-full border border-white/20">Cara Order</button>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl border border-white/10 bg-white/5">
+                <div id="statCount" class="font-extrabold">—</div>
+                <div class="text-xs text-white/60">Template</div>
+              </div>
+              <div class="p-4 rounded-xl border border-white/10 bg-white/5">
+                <div class="font-extrabold">Fast</div>
+                <div class="text-xs text-white/60">Loading</div>
+              </div>
+              <div class="p-4 rounded-xl border border-white/10 bg-white/5">
+                <div class="font-extrabold">Modern</div>
+                <div class="text-xs text-white/60">UI</div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs text-white/50">
+              Tip: Upload thumbnail screenshot biar preview makin “jualan”. (Sekarang placeholder)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates -->
+    <section id="templates" class="py-14">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="flex flex-wrap justify-between gap-4 mb-4">
+          <div>
+            <h2 class="font-serif text-3xl">Preview Template</h2>
+            <p class="text-white/60">Klik “Demo” untuk buka link Vercel. Klik “Detail” untuk info singkat.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <input id="searchInput" type="search" placeholder="Cari template… (misal: wedding, bisnis)" class="px-4 py-2 rounded-full border border-white/20 bg-white/5" />
+            <select id="categorySelect" class="px-4 py-2 rounded-full border border-white/20 bg-white/5">
+              <option value="all">Semua Kategori</option>
+            </select>
+            <button id="btnShuffle" class="px-4 py-2 rounded-full border border-white/20">Acak</button>
+          </div>
+        </div>
+
+        <div id="grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div class="mt-6 p-6 rounded-3xl border border-white/10 bg-white/5 flex flex-wrap justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-bold">Mau template custom?</h3>
+            <p class="text-white/60">Bisa request warna, section tambahan, atau versi multi-bahasa.</p>
+          </div>
+          <div class="flex gap-2">
+            <a href="#how" class="px-5 py-3 rounded-full border border-white/30 bg-white/10 font-bold">Lihat Alur</a>
+            <button id="btnContact" class="px-5 py-3 rounded-full border border-white/20">Kontak</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section id="how" class="py-14">
+      <div class="max-w-7xl mx-auto px-5">
+        <h2 class="font-serif text-3xl mb-2">Cara Order</h2>
+        <p class="text-white/60 mb-6">Simple, cepat, dan terstruktur.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-6 rounded-3xl border border-white/10 bg-white/5">
+            <div class="font-extrabold">①</div>
+            <h3 class="mt-2 font-bold">Pilih Template</h3>
+            <p class="text-white/60">Buka demo Vercel, tentukan template yang kamu mau.</p>
+          </div>
+          <div class="p-6 rounded-3xl border border-white/10 bg-white/5">
+            <div class="font-extrabold">②</div>
+            <h3 class="mt-2 font-bold">Kirim Konten</h3>
+            <p class="text-white/60">Nama, tanggal, lokasi, foto (atau placeholder), dan preferensi warna.</p>
+          </div>
+          <div class="p-6 rounded-3xl border border-white/10 bg-white/5">
+            <div class="font-extrabold">③</div>
+            <h3 class="mt-2 font-bold">Revisi & Deploy</h3>
+            <p class="text-white/60">Finalisasi → deploy ke Vercel/domain kamu.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 p-6 rounded-3xl border border-white/10 bg-white/5 flex gap-4">
+          <div class="w-10 h-10 grid place-items-center rounded-xl border border-white/20 bg-white/10">✦</div>
+          <div>
+            <div class="font-bold">Catatan</div>
+            <p class="text-white/60">Untuk integrasi RSVP/Database, nanti tinggal tambah backend (Sheets/DB/API).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-14">
+      <div class="max-w-7xl mx-auto px-5">
+        <h2 class="font-serif text-3xl mb-2">FAQ</h2>
+        <p class="text-white/60 mb-6">Pertanyaan umum sebelum order.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <details class="p-6 rounded-3xl border border-white/10 bg-white/5">
+            <summary class="font-bold cursor-pointer">Template bisa di-host di mana?</summary>
+            <p class="mt-2 text-white/60">Bisa di Vercel, Netlify, GitHub Pages, atau hosting biasa (cPanel) selama static.</p>
+          </details>
+          <details class="p-6 rounded-3xl border border-white/10 bg-white/5">
+            <summary class="font-bold cursor-pointer">Bisa ganti warna & font?</summary>
+            <p class="mt-2 text-white/60">Bisa. Sistem CSS variable bikin penyesuaian cepat dan konsisten.</p>
+          </details>
+          <details class="p-6 rounded-3xl border border-white/10 bg-white/5">
+            <summary class="font-bold cursor-pointer">RSVP tersimpan ke mana?</summary>
+            <p class="mt-2 text-white/60">Versi basic bisa localStorage. Versi production sebaiknya ke backend (Google Sheets/DB).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10">
+      <div class="max-w-7xl mx-auto px-5 flex flex-wrap justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 font-extrabold">
+            <span class="w-8 h-8 grid place-items-center rounded-full border border-white/20 bg-white/10">✦</span>
+            <span>NERAVIO</span>
+          </div>
+          <p class="text-xs text-white/50 mt-2">© <span id="yearNow">—</span> Neravio — Crafted by Omsul</p>
+        </div>
+        <button id="btnBackTop" class="px-5 py-3 rounded-full border border-white/20">Kembali ke Atas ↑</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 z-50 content-center hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur" data-close-modal></div>
+    <div class="relative max-w-lg mx-auto mt-24 p-6 rounded-3xl border border-white/20 bg-white/10">
+      <button class="absolute top-4 right-4" data-close-modal>✕</button>
+      <div class="flex justify-between gap-3">
+        <div>
+          <div id="modalCat" class="text-xs text-white/50">—</div>
+          <h3 id="modalTitle" class="text-xl font-bold">—</h3>
+        </div>
+        <span id="modalTag" class="text-xs border border-white/20 px-3 py-3 rounded-full">Template</span>
+      </div>
+      <p id="modalDesc" class="mt-3 text-white/60">—</p>
+      <div
+        id="modalThumb"
+        class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-black/30 border border-white/10 mb-4">
+      </div>
+      <div class="mt-4 flex justify-end gap-2">
+        <a id="modalDemo" target="_blank" class="px-4 py-2 rounded-full border border-white/30 bg-white/10">Buka Demo</a>
+        <button id="modalCopy" class="px-4 py-2 rounded-full border border-white/20">Salin Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden">
+    <div id="toastText" class="px-4 py-2 rounded-full border border-white/20 bg-black/70 backdrop-blur font-bold">—</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
